@@ -1,0 +1,52 @@
+<idea-plugin>
+    <id>ai.i18nagent.plugin</id>
+    <name>i18n Agent</name>
+    <!-- version is injected by Gradle's patchPluginXml task from build.gradle.kts -->
+    <vendor email="support@i18nagent.ai" url="https://i18nagent.ai">i18n Agent</vendor>
+    <description><![CDATA[
+        One-click localization for Android. Translate your <code>strings.xml</code> files without leaving Android Studio.
+    ]]></description>
+    <idea-version since-build="231"/>
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="ai.i18nagent.plugin.settings.I18nAgentSettings"/>
+        <applicationConfigurable
+            parentId="tools"
+            instance="ai.i18nagent.plugin.settings.SettingsConfigurable"
+            id="ai.i18nagent.plugin.settings.SettingsConfigurable"
+            displayName="i18n Agent"/>
+        <notificationGroup id="i18n Agent" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <group id="i18nAgentGroup" text="i18n Agent" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action
+                id="i18nAgent.Pull"
+                class="ai.i18nagent.plugin.actions.PullTranslationsAction"
+                text="Pull Translations"
+                description="Translate strings.xml into selected languages"/>
+            <action
+                id="i18nAgent.Push"
+                class="ai.i18nagent.plugin.actions.PushTranslationsAction"
+                text="Push Translations"
+                description="Upload existing translations as translation memory"/>
+        </group>
+        <!-- Right-click context menu in editor when strings.xml is open -->
+        <action
+            id="i18nAgent.PullContext"
+            class="ai.i18nagent.plugin.actions.PullTranslationsAction"
+            text="Pull Translations (i18n Agent)"
+            description="Translate this strings.xml into selected languages">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+        <action
+            id="i18nAgent.PushContext"
+            class="ai.i18nagent.plugin.actions.PushTranslationsAction"
+            text="Push Translations (i18n Agent)"
+            description="Upload existing translations as translation memory">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
