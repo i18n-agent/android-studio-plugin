@@ -64,4 +64,6 @@ See [Plugin Signing docs](https://plugins.jetbrains.com/docs/intellij/plugin-sig
 
 ## License
 
-MIT License. Built by [i18nagent.ai](https://i18nagent.ai)
+MIT License - see [LICENSE](LICENSE) file.
+
+Built by [i18nagent.ai](https://i18nagent.ai)
