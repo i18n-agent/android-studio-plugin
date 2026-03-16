@@ -62,6 +62,10 @@ GitHub Actions builds, tests, signs, and publishes to JetBrains Marketplace auto
 
 See [Plugin Signing docs](https://plugins.jetbrains.com/docs/intellij/plugin-signing.html) for how to generate signing keys.
 
+## Example
+
+An example Android project for testing the plugin is included in the `example/` directory. See [example/README.md](example/README.md) for setup and testing instructions.
+
 ## License
 
 MIT License - see [LICENSE](LICENSE) file.

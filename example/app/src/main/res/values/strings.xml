@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">i18n Agent Example</string>
+    <string name="greeting">Hello</string>
+    <string name="farewell">Goodbye</string>
+    <string name="welcome">Welcome to i18n Agent</string>
+</resources>
